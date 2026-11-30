@@ -1,0 +1,27 @@
+name: abdfaith_studio
+description: "استوديو عبد فيث — تطبيق جوال (أندرويد و iOS) لإنشاء الصور والفيديوهات القصيرة بالذكاء الاصطناعي من وصف واحد وقالب جاهز. Abdfaith Studio mobile app (Android + iOS)."
+# النسخة تتبع نسخة استوديو الويب (v0.1.0).
+version: 0.1.0+1
+publish_to: "none"
+
+environment:
+  sdk: ">=3.4.0 <4.0.0"
+  flutter: ">=3.22.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  # طلبات HTTP إلى خادم الاستوديو (نفس نقاط /api في server/index.js).
+  http: ^1.2.0
+  # تخزين آمن لمفتاح المزوّد وعنوان الخادم (Keychain على iOS و Keystore على Android).
+  flutter_secure_storage: ^9.2.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+
+flutter:
+  uses-material-design: true
