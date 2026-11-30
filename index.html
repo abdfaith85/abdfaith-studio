@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Abdfaith Studio — من الفكرة إلى صورة أو فيديو</title>
+  <meta name="description" content="استوديو بسيط للمبتدئين: اكتب وصفًا، اختر قالبًا، واحصل على صورة أو فيديو قصير جاهز." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">✦</span>
+      <div>
+        <h1>Abdfaith Studio</h1>
+        <p>استوديو عبد فيث — من الفكرة إلى صورة أو فيديو قصير</p>
+      </div>
+    </div>
+    <div class="credits" id="creditsBox" title="رصيدك اليومي — مفهوم تجريبي، بلا دفع حقيقي">
+      <span>رصيدك</span>
+      <strong id="creditsValue">…</strong>
+      <small>نقطة / اليوم</small>
+    </div>
+  </header>
+
+  <main class="layout">
+    <!-- Step 1 + 2: prompt and template -->
+    <section class="panel create-panel" aria-label="إنشاء جديد">
+      <h2>١ — اكتب وصفك</h2>
+      <label class="field-label" for="promptInput">ماذا تريد أن تصنع؟</label>
+      <textarea id="promptInput" rows="4" maxlength="500"
+        placeholder="مثال: صورة إعلان لكوب قهوة على طاولة خشبية، إضاءة ناعمة…"></textarea>
+      <p class="hint"><span id="promptCount">0</span> / 500 حرف — كلما كان الوصف أوضح، كانت النتيجة أقرب لما تريد.</p>
+
+      <div class="controls">
+        <div class="control">
+          <label for="kindSelect">النوع</label>
+          <select id="kindSelect">
+            <option value="image">صورة — نقطة واحدة</option>
+            <option value="video">فيديو قصير — ٥ نقاط</option>
+          </select>
+        </div>
+        <div class="control">
+          <label for="aspectSelect">الأبعاد</label>
+          <select id="aspectSelect">
+            <option value="1:1">مربع 1:1</option>
+            <option value="9:16">عمودي 9:16 — للقصص والريلز</option>
+            <option value="16:9">أفقي 16:9 — يوتيوب</option>
+            <option value="3:4">عمودي 3:4</option>
+          </select>
+        </div>
+        <div class="control">
+          <label for="durationSelect">المدة (للفيديو)</label>
+          <select id="durationSelect">
+            <option value="10">١٠ ثوانٍ</option>
+            <option value="15">١٥ ثانية</option>
+          </select>
+        </div>
+      </div>
+
+      <h2>٢ — اختر قالبًا</h2>
+      <p class="hint">القالب يملأ الوصف والأبعاد والأسلوب نيابةً عنك. يمكنك تعديل أي شيء بعد اختياره.</p>
+      <div class="template-grid" id="templateGrid" role="listbox" aria-label="قوالب جاهزة">
+        <p class="loading">جارٍ تحميل القوالب…</p>
+      </div>
+
+      <button id="generateBtn" class="primary-btn" type="button">✦ إنشاء المعاينة</button>
+      <p class="error" id="formError" role="alert" hidden></p>
+      <p class="hint">بدون عقد، وبدون بطاقة رسوميات. المعالجة تتم في السحابة عبر مزوّد خارجي، أو في الوضع التجريبي بدون تكلفة.</p>
+    </section>
+
+    <!-- Step 3: preview + queue -->
+    <section class="panel preview-panel" aria-label="المعاينة والطابور">
+      <h2>٣ — المعاينة</h2>
+      <div class="preview" id="previewBox">
+        <p class="preview-empty">لم تُنشئ شيئًا بعد.<br />اكتب وصفًا، اختر قالبًا، واضغط «إنشاء المعاينة».</p>
+      </div>
+      <div class="preview-actions" id="previewActions" hidden>
+        <button id="remakeBtn" class="secondary-btn" type="button">↻ أعد صياغة هذا الفيديو</button>
+        <button id="downloadBtn" class="secondary-btn" type="button">⬇ تنزيل الوصف</button>
+      </div>
+
+      <h2>الطابور</h2>
+      <ul class="queue" id="queueList">
+        <li class="queue-empty">لا توجد مهام بعد.</li>
+      </ul>
+      <p class="hint">تُعالج المهام واحدة تلو الأخرى، بالترتيب. يمكنك إنشاء مهمة جديدة أثناء انتظار أخرى.</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Abdfaith Studio v0.1 — مشروع أصلي. لا يبني نموذجًا، بل يغلّف مزوّدين مفتوحين خلف قوالب بسيطة.</p>
+    <p><a href="README.md">اقرأ README</a> · <a href="ARCHITECTURE.md">البنية</a> · MIT © 2026 Abd Faith</p>
+  </footer>
+
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>
