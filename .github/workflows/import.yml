@@ -3,6 +3,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+  workflows: write
 jobs:
   import:
     runs-on: ubuntu-latest
@@ -56,6 +57,7 @@ jobs:
           git config user.name "abdfaith85"
           git config user.email "abdfaith85@gmail.com"
           rm -f .github/workflows/import.yml
+          rm -rf github
           git add -A
           git status --short
           git diff --cached --stat
