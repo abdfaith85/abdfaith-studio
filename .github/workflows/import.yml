@@ -26,7 +26,9 @@ jobs:
           imported=[]
           skipped=[]
           for m in matches:
-              rel = m.group(1).decode('utf-8').strip().lstrip('./')
+              rel = m.group(1).decode('utf-8').strip()
+              if rel.startswith('./'):
+                  rel = rel[2:]
               content = m.group(2)
               if rel.startswith('/') or '..' in rel.split('/'):
                   print(f"SKIP unsafe {rel}")
